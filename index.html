@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+
+            <div class="logo">
+                UPI
+            </div>
+
+            <div class="cart-container">
+
+            <button class="cart-btn" id="cartBtn">
+    🛒
+    <span class="cart-count">0</span>
+</button>
+
+            </div>
+
+        </div>
+
+        <div class="cart-menu" id="cartMenu">
+
+    <h3>Mi carrito</h3>
+
+    <div id="cartContent">
+        <p>no tienes productos</p>
+    </div>
+
+</div>
+    </header>
+
+    <div id="overlay"></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+     <main id="app">
+        <!-- Aquí cambia todo -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 UPI - Todos los derechos reservados
+        </p>
+
+    </footer>
+
+
+<script src="views/home.js"></script>
+<script src="views/categorias.js"></script>
+<script src="views/productos.js"></script>
+<script src="views/detalleProducto.js"></script>
+<script src="views/categoria.js"></script>
+
+<script src="app.js"></script>
+
+
+    <script>
+  
+
+
+function abrirCarrito(){
+
+    cartMenu.classList.add("active");
+
+    overlay.classList.add("active");
+
+}
+
+function cerrarCarrito(){
+
+    cartMenu.classList.remove("active");
+
+    overlay.classList.remove("active");
+
+}
+
+cartBtn.addEventListener("click", () => {
+
+    if(cartMenu.classList.contains("active")){
+
+        cerrarCarrito();
+
+    }else{
+
+        abrirCarrito();
+
+    }
+
+});
+
+overlay.addEventListener("click", cerrarCarrito);
+
+    </script>
+
+</body>
+</html>
